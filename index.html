@@ -4,156 +4,942 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>learning Emakhuwa</title>
+<meta name="theme-color" content="#58cc02">
+<title>English ni Emakhuwa</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#173b32}
-header{background:#123c36;color:white;padding:28px 20px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{color:#d5f4e6}
-nav{display:flex;justify-content:space-around;background:white;padding:15px 5px;position:sticky;top:0}
-button{border:0;border-radius:9px;padding:12px;background:#16745c;color:white;font-weight:bold;cursor:pointer}
-nav button{background:#e4efea;color:#16745c;padding:10px}
-main{max-width:650px;margin:auto;padding:20px}
-.card{background:white;padding:18px;border-radius:14px;margin:13px 0;box-shadow:0 2px 8px #0000000c}
-h2{color:#16745c}
-.word{padding:12px;border-bottom:1px solid #eee}
-.word strong{display:block;font-size:17px}
-small{color:#718078}
-.hidden{display:none}
-.option{display:block;width:100%;margin:8px 0;text-align:left;background:#e4efea;color:#173b32}
-#feedback{font-weight:bold;margin-top:12px}
-footer{text-align:center;color:#718078;padding:25px;font-size:12px}
+:root {
+  --green: #58cc02;
+  --dark: #269900;
+  --ink: #263238;
+  --muted: #718087;
+  --line: #e5e9eb;
+  --bg: #f7f9fa;
+  --blue: #1cb0f6;
+  --orange: #ff9600;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--dark);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.stats {
+  font-weight: bold;
+}
+
+.stats b { color: var(--orange); }
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0;
+  text-align: left;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #65747b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav button.active,
+nav button:hover {
+  background: #e8fad8;
+  color: var(--dark);
+}
+
+main { min-width: 0; }
+
+.hero {
+  background: linear-gradient(120deg,#eaffd9,#f4ffe9);
+  border: 2px solid #c6efa3;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #586a61;
+  line-height: 1.5;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.lesson {
+  border: 2px solid var(--line);
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.lesson h3 { margin: 10px 0; }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 0 var(--dark);
+}
+
+.primary:active {
+  transform: translateY(2px);
+}
+
+.wide { width: 100%; }
+
+.secondary {
+  background: #eaf5ff;
+  color: #1474a6;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: bold;
+}
+
+.progress {
+  height: 13px;
+  background: #e9edef;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+}
+
+.word {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.word strong {
+  display: block;
+  font-size: 17px;
+}
+
+.word small {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.sound {
+  background: #eaf7ff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.field {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.answer {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  background: white;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.answer.correct {
+  background: #eaffdf;
+  border-color: var(--green);
+}
+
+.answer.wrong {
+  background: #fff0f0;
+  border-color: red;
+}
+
+.hidden { display: none !important; }
+
+.notice {
+  background: #fff8e8;
+  border: 1px solid #ffe1a6;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #785300;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #859197;
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  .container {
+    display: block;
+    padding: 12px;
+  }
+
+  .container nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  nav button {
+    min-width: max-content;
+    width: auto;
+    padding: 11px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 { font-size: 24px; }
+  .logo { font-size: 15px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Learning Emakhuwa </h1>
-<p>Learn Emakhuwa step by step!</p>
-<p>Nshuttê Emakhuwa Vakaani Vakaani.</p>
+  <div class="logo">🌍 ENGLISH NI EMAKHUWA</div>
+  <div class="stats">
+    🔥 <b id="streak">0</b>
+    ⭐ <b id="points">0</b>
+  </div>
 </header>
 
+<div class="container">
+
 <nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('lessons')">Lessons</button>
-<button onclick="show('quiz')">Test</button>
-<button onclick="show('profile')">Profile</button>
+  <button class="active" onclick="go('home',this)">🏠 Início</button>
+  <button onclick="go('lessons',this)">📚 Lições</button>
+  <button onclick="go('quiz',this)">🎯 Exercícios</button>
+  <button onclick="go('dictionary',this)">📖 Dicionário</button>
+  <button onclick="go('videos',this)">🎬 Vídeos</button>
+  <button onclick="go('profile',this)">👤 Perfil</button>
 </nav>
 
 <main>
+
+<!-- INÍCIO -->
+
 <section id="home">
-<div class="card">
-<h2>Bem-vindo(a)!</h2>
-<p>Aprenda inglês de forma simples e prática.</p>
-<p>Escolha uma lição e comece hoje!</p>
-<button onclick="show('lessons')">Começar a aprender</button>
+
+<div class="hero">
+  <h1>Aprende inglês passo a passo! 🌱</h1>
+  <p>
+    Aprende inglês com apoio do português
+    e da língua Emakhuwa.
+  </p>
+  <button class="primary" onclick="go('lessons')">
+    Começar a aprender
+  </button>
 </div>
+
 <div class="card">
-<h2>Os nossos níveis</h2>
-<p>A1 - Beginner</p>
-<p>A2 - Elementary</p>
-<p>B1 - Intermediate</p>
-<p>B2 - Upper Intermediate</p>
+  <h2>O teu progresso</h2>
+  <p id="progressText">0 de 6 lições concluídas</p>
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
 </div>
+
 <div class="card">
-<h2>O teu progresso</h2>
-<p id="progress">0 lições concluídas</p>
+  <h2>Continuar a aprender</h2>
+  <div id="homeLessons" class="grid"></div>
 </div>
+
+<div class="card">
+  <h2>💡 Palavra do dia</h2>
+  <h3>Beautiful</h3>
+  <p>Bonito / Bonita</p>
+  <button class="secondary" onclick="speak('Beautiful')">
+    🔊 Ouvir pronúncia
+  </button>
+</div>
+
 </section>
+
+<!-- LIÇÕES -->
 
 <section id="lessons" class="hidden">
-<h2>As nossas lições</h2>
-<div class="card">
-<h3>Lesson 1: Greetings</h3>
-<p>Saudações em inglês</p>
-<button onclick="lesson(0)">Estudar</button>
+
+<div class="hero">
+  <h1>As tuas lições 📚</h1>
+  <p>Começa pelo nível A1 e desenvolve o teu inglês.</p>
 </div>
-<div class="card">
-<h3>Lesson 2: Introductions</h3>
-<p>Apresentações</p>
-<button onclick="lesson(1)">Estudar</button>
-</div>
-<div class="card">
-<h3>Lesson 3: Numbers</h3>
-<p>Números em inglês</p>
-<button onclick="lesson(2)">Estudar</button>
-</div>
+
+<div id="lessonList" class="grid"></div>
+
 </section>
+
+<!-- ESTUDAR -->
 
 <section id="study" class="hidden">
-<h2 id="lessonTitle"></h2>
+
+<button class="secondary" onclick="go('lessons')">
+  ← Voltar
+</button>
+
+<div class="card">
+
+<h2 id="studyTitle"></h2>
+<p id="studyDesc"></p>
+
 <div id="words"></div>
-<p><small>As traduções em Emakhuwa serão acrescentadas posteriormente.</small></p>
-<button onclick="finish()">Concluir lição</button>
+
+<div class="notice">
+  As traduções em Emakhuwa devem ser
+  verificadas por falantes competentes
+  antes de serem publicadas.
+</div>
+
+<br>
+
+<button class="primary wide" onclick="finishLesson()">
+  Concluir lição ✓
+</button>
+
+</div>
 </section>
+
+<!-- EXERCÍCIOS -->
 
 <section id="quiz" class="hidden">
-<h2>Test your English!</h2>
+
+<div class="hero">
+  <h1>Testa o teu inglês! 🎯</h1>
+  <p>Responde correctamente e ganha pontos.</p>
+</div>
+
 <div class="card">
-<p>What does "Hello" mean?</p>
-<button class="option" onclick="check('Adeus')">Adeus</button>
-<button class="option" onclick="check('Olá')">Olá</button>
-<button class="option" onclick="check('Obrigado')">Obrigado</button>
+
+<p id="counter"></p>
+
+<h2 id="question"></h2>
+
+<div id="answers"></div>
+
 <p id="feedback"></p>
+
+<button class="primary wide" id="next"
+onclick="nextQ()" disabled>
+  Próxima pergunta
+</button>
+
+</div>
+
+</section>
+
+<!-- DICIONÁRIO -->
+
+<section id="dictionary" class="hidden">
+
+<div class="hero">
+  <h1>Dicionário 📖</h1>
+  <p>Pesquisa palavras em inglês.</p>
+</div>
+
+<div class="card">
+
+<input
+  id="search"
+  class="field"
+  placeholder="Pesquisar palavra..."
+  oninput="renderDictionary()">
+
+<div id="dict"></div>
+
 </div>
 </section>
+
+<!-- VÍDEOS -->
+
+<section id="videos" class="hidden">
+
+<div class="hero">
+  <h1>Vídeos de aulas 🎬</h1>
+  <p>Aprende inglês através de vídeos.</p>
+</div>
+
+<div class="card">
+
+<h2>Biblioteca de vídeos</h2>
+
+<p>Em breve, poderás encontrar aqui
+as aulas em vídeo do English ni Emakhuwa.</p>
+
+<div id="videoList"></div>
+
+<div class="notice">
+  Os vídeos serão adicionados quando
+  forem disponibilizados links do YouTube.
+</div>
+
+</div>
+</section>
+
+<!-- PERFIL -->
 
 <section id="profile" class="hidden">
-<h2>Perfil do estudante</h2>
+
+<div class="hero">
+  <h1>Perfil do estudante 👤</h1>
+  <p>Acompanha o teu progresso.</p>
+</div>
+
 <div class="card">
+
 <label>O teu nome:</label>
-<input id="student" placeholder="Escreve o teu nome" style="width:100%;padding:12px;margin:12px 0">
-<button onclick="saveName()">Guardar nome</button>
-<p id="welcome"></p>
+
+<input id="student" class="field"
+placeholder="Escreve o teu nome">
+
+<button class="primary" onclick="saveProfile()">
+  Guardar perfil
+</button>
+
+<p id="profileMsg"></p>
+<p id="stats"></p>
+
+<div class="notice">
+  Este perfil guarda os dados apenas
+  neste navegador. Para contas com
+  palavra-passe e sincronização entre
+  dispositivos será necessária uma base
+  de dados.
+</div>
+
 </div>
 </section>
+
 </main>
+</div>
 
 <footer>
-ENGLISH NA EMAKHUWA © 2026<br>
-Aprender inglês, uma palavra de cada vez.
+ENGLISH NI EMAKHUWA © 2026<br>
+Aprender inglês, valorizar as línguas moçambicanas.
 </footer>
 
 <script>
-const data=[
-{title:"Greetings",words:[["Hello","Olá"],["Good morning","Bom dia"],["Good afternoon","Boa tarde"],["Good evening","Boa noite"],["Goodbye","Até logo"]]},
-{title:"Introductions",words:[["What is your name?","Qual é o teu nome?"],["My name is...","O meu nome é..."],["How are you?","Como estás?"],["I am fine","Estou bem"]]},
-{title:"Numbers",words:[["One","Um"],["Two","Dois"],["Three","Três"],["Four","Quatro"],["Five","Cinco"]]}
-];
-let current=0;
-let completed=JSON.parse(localStorage.getItem("completed")||"[]");
 
-function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+const lessons = [
+
+{
+title:"Greetings",
+desc:"Saudações e cumprimentos",
+words:[
+["Hello","Olá"],
+["Good morning","Bom dia"],
+["Good afternoon","Boa tarde"],
+["Good evening","Boa noite"],
+["Goodbye","Até logo"],
+["Thank you","Obrigado(a)"]
+]
+},
+
+{
+title:"Introducing Yourself",
+desc:"Como apresentar-se",
+words:[
+["What is your name?","Qual é o teu nome?"],
+["My name is...","O meu nome é..."],
+["How are you?","Como estás?"],
+["I am fine","Estou bem"],
+["Nice to meet you","Prazer em conhecer-te"]
+]
+},
+
+{
+title:"Numbers",
+desc:"Números em inglês",
+words:[
+["One","Um"],
+["Two","Dois"],
+["Three","Três"],
+["Four","Quatro"],
+["Five","Cinco"],
+["Six","Seis"],
+["Seven","Sete"],
+["Eight","Oito"],
+["Nine","Nove"],
+["Ten","Dez"]
+]
+},
+
+{
+title:"Family",
+desc:"A família",
+words:[
+["Mother","Mãe"],
+["Father","Pai"],
+["Sister","Irmã"],
+["Brother","Irmão"],
+["Son","Filho"],
+["Daughter","Filha"]
+]
+},
+
+{
+title:"At School",
+desc:"Na escola",
+words:[
+["School","Escola"],
+["Teacher","Professor"],
+["Student","Estudante"],
+["Book","Livro"],
+["Pen","Caneta"],
+["Classroom","Sala de aula"]
+]
+},
+
+{
+title:"Everyday Actions",
+desc:"Acções do dia a dia",
+words:[
+["Eat","Comer"],
+["Drink","Beber"],
+["Read","Ler"],
+["Write","Escrever"],
+["Study","Estudar"],
+["Work","Trabalhar"]
+]
 }
-function lesson(i){
-current=i;
-document.getElementById("lessonTitle").textContent=data[i].title;
-document.getElementById("words").innerHTML=data[i].words.map(w=>`<div class="word"><strong>${w[0]}</strong>${w[1]}</div>`).join("");
-show("study");
+
+];
+
+const questions = [
+
+{
+q:'What does "Hello" mean?',
+a:["Adeus","Olá","Obrigado"],
+c:1
+},
+
+{
+q:'What is the English word for Mãe?',
+a:["Father","Mother","Brother"],
+c:1
+},
+
+{
+q:'What number is Three?',
+a:["Dois","Três","Quatro"],
+c:1
+},
+
+{
+q:'Complete: My name ___ Ana.',
+a:["am","are","is"],
+c:2
+},
+
+{
+q:'What does Book mean?',
+a:["Caneta","Livro","Escola"],
+c:1
 }
-function finish(){
-if(!completed.includes(current)){
-completed.push(current);
-localStorage.setItem("completed",JSON.stringify(completed));
+
+];
+
+let completed =
+JSON.parse(localStorage.getItem("enEmDone") || "[]");
+
+let points =
+Number(localStorage.getItem("enEmPoints") || 0);
+
+let name =
+localStorage.getItem("enEmName") || "";
+
+let current = 0;
+let qi = 0;
+let score = 0;
+let answered = false;
+
+function go(id,button) {
+
+  document.querySelectorAll("main section")
+  .forEach(s => s.classList.add("hidden"));
+
+  document.getElementById(id)
+  .classList.remove("hidden");
+
+  document.querySelectorAll("nav button")
+  .forEach(b => b.classList.remove("active"));
+
+  if(button) button.classList.add("active");
+
+  if(id==="quiz") startQuiz();
+  if(id==="dictionary") renderDictionary();
+  if(id==="profile") refreshProfile();
+
+  window.scrollTo(0,0);
 }
-updateProgress();
-show("home");
+
+function makeCard(l,i) {
+
+  return `
+  <div class="lesson">
+    <small>A1 · LIÇÃO ${i+1}</small>
+    <h3>${l.title}</h3>
+    <p>${l.desc}</p>
+    <button class="primary wide"
+    onclick="openLesson(${i})">
+    ${completed.includes(i)?"Rever":"Estudar"}
+    </button>
+  </div>`;
+
 }
-function updateProgress(){
-document.getElementById("progress").textContent=completed.length+" lições concluídas";
+
+function renderLessons() {
+
+  document.getElementById("lessonList")
+  .innerHTML = lessons.map(makeCard).join("");
+
+  document.getElementById("homeLessons")
+  .innerHTML = lessons.slice(0,2).map(makeCard).join("");
+
 }
-function check(answer){
-document.getElementById("feedback").textContent=answer==="Olá"?"Muito bem! Resposta correta!":"Tenta novamente!";
+
+function openLesson(i) {
+
+  current=i;
+
+  const l=lessons[i];
+
+  document.getElementById("studyTitle")
+  .textContent=l.title;
+
+  document.getElementById("studyDesc")
+  .textContent=l.desc;
+
+  document.getElementById("words").innerHTML =
+  l.words.map(w=>`
+
+  <div class="word">
+
+    <div>
+      <strong>${w[0]}</strong>
+      <small>
+        Português: ${w[1]}<br>
+        Emakhuwa: tradução por validar
+      </small>
+    </div>
+
+    <button class="sound"
+    onclick="speak('${w[0]}')">🔊</button>
+
+  </div>
+
+  `).join("");
+
+  go("study");
+
 }
-function saveName(){
-let n=document.getElementById("student").value;
-document.getElementById("welcome").textContent="Bem-vindo(a), "+n+"!";
-localStorage.setItem("student",n);
+
+function finishLesson() {
+
+  if(!completed.includes(current)) {
+
+    completed.push(current);
+    points+=10;
+
+    localStorage.setItem(
+      "enEmDone",
+      JSON.stringify(completed)
+    );
+
+    localStorage.setItem("enEmPoints",points);
+
+  }
+
+  refreshProgress();
+  go("lessons");
+
 }
-updateProgress();
+
+function refreshProgress() {
+
+  document.getElementById("progressText")
+  .textContent=completed.length+" de 6 lições concluídas";
+
+  document.getElementById("progressBar")
+  .style.width=(completed.length/6*100)+"%";
+
+  document.getElementById("points")
+  .textContent=points;
+
+  document.getElementById("streak")
+  .textContent=completed.length ? 1 : 0;
+
+}
+
+function speak(word) {
+
+  if(!("speechSynthesis" in window)) {
+    alert("Áudio não disponível neste navegador.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const utterance =
+  new SpeechSynthesisUtterance(word);
+
+  utterance.lang="en-GB";
+  utterance.rate=0.88;
+
+  speechSynthesis.speak(utterance);
+
+}
+
+function startQuiz() {
+
+  qi=0;
+  score=0;
+  showQuestion();
+
+}
+
+function showQuestion() {
+
+  answered=false;
+
+  const q=questions[qi];
+
+  document.getElementById("counter")
+  .textContent="Pergunta "+(qi+1)+" de "+questions.length;
+
+  document.getElementById("question")
+  .textContent=q.q;
+
+  document.getElementById("feedback")
+  .textContent="";
+
+  document.getElementById("next").disabled=true;
+
+  document.getElementById("next").textContent=
+  qi===questions.length-1?"Ver resultado":"Próxima pergunta";
+
+  document.getElementById("answers").innerHTML =
+  q.a.map((a,i)=>`
+
+  <button class="answer"
+  onclick="answerQuestion(${i},this)">
+  ${a}
+  </button>
+
+  `).join("");
+
+}
+
+function answerQuestion(i,el) {
+
+  if(answered) return;
+
+  answered=true;
+
+  const q=questions[qi];
+
+  const buttons=document.querySelectorAll(".answer");
+
+  buttons[q.c].classList.add("correct");
+
+  if(i===q.c) {
+
+    score+=10;
+
+    document.getElementById("feedback")
+    .textContent="Muito bem! +10 pontos!";
+
+  } else {
+
+    el.classList.add("wrong");
+
+    document.getElementById("feedback")
+    .textContent="Resposta incorrecta. Tenta novamente na próxima ronda.";
+
+  }
+
+  document.getElementById("next").disabled=false;
+
+}
+
+function nextQ() {
+
+  if(!answered) return;
+
+  if(qi<questions.length-1) {
+
+    qi++;
+    showQuestion();
+
+  } else {
+
+    points+=score;
+
+    localStorage.setItem("enEmPoints",points);
+
+    refreshProgress();
+
+    document.getElementById("question")
+    .textContent="Teste concluído! Acertaste "+(score/10)+" de "+questions.length+" perguntas.";
+
+    document.getElementById("answers").innerHTML="";
+
+    document.getElementById("feedback")
+    .textContent="O teu resultado foi guardado.";
+
+    document.getElementById("next")
+    .textContent="Repetir teste";
+
+    document.getElementById("next").onclick=()=>{
+      document.getElementById("next").onclick=nextQ;
+      startQuiz();
+    };
+
+  }
+
+}
+
+function renderDictionary() {
+
+  const term =
+  document.getElementById("search").value.toLowerCase();
+
+  const all =
+  lessons.flatMap(l=>l.words)
+  .filter(w=>(w[0]+" "+w[1]).toLowerCase().includes(term));
+
+  document.getElementById("dict").innerHTML =
+  all.map(w=>`
+
+  <div class="word">
+    <div>
+      <strong>${w[0]}</strong>
+      <small>
+        Português: ${w[1]}<br>
+        Emakhuwa: tradução por validar
+      </small>
+    </div>
+
+    <button class="sound"
+    onclick="speak('${w[0]}')">🔊</button>
+
+  </div>
+
+  `).join("");
+
+}
+
+function saveProfile() {
+
+  name=document.getElementById("student").value.trim();
+
+  if(!name) {
+    document.getElementById("profileMsg")
+    .textContent="Escreve o teu nome.";
+    return;
+  }
+
+  localStorage.setItem("enEmName",name);
+
+  refreshProfile();
+
+  document.getElementById("profileMsg")
+  .textContent="Perfil guardado com sucesso!";
+
+}
+
+function refreshProfile() {
+
+  document.getElementById("student").value=name;
+
+  document.getElementById("stats")
+  .textContent=
+  (name||"Estudante")+" · "+
+  completed.length+" lições concluídas · "+
+  points+" pontos";
+
+}
+
+renderLessons();
+refreshProgress();
+refreshProfile();
+
 </script>
+
 </body>
 </html>
