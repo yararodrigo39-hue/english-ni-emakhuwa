@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English na Emakhuwa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#173b32}
+header{background:#123c36;color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{color:#d5f4e6}
+nav{display:flex;justify-content:space-around;background:white;padding:15px 5px;position:sticky;top:0}
+button{border:0;border-radius:9px;padding:12px;background:#16745c;color:white;font-weight:bold;cursor:pointer}
+nav button{background:#e4efea;color:#16745c;padding:10px}
+main{max-width:650px;margin:auto;padding:20px}
+.card{background:white;padding:18px;border-radius:14px;margin:13px 0;box-shadow:0 2px 8px #0000000c}
+h2{color:#16745c}
+.word{padding:12px;border-bottom:1px solid #eee}
+.word strong{display:block;font-size:17px}
+small{color:#718078}
+.hidden{display:none}
+.option{display:block;width:100%;margin:8px 0;text-align:left;background:#e4efea;color:#173b32}
+#feedback{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:#718078;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>English na Emakhuwa</h1>
+<p>Learn English step by step!</p>
+<p>Aprenda inglês com apoio do Emakhuwa.</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Início</button>
+<button onclick="show('lessons')">Lições</button>
+<button onclick="show('quiz')">Testes</button>
+<button onclick="show('profile')">Perfil</button>
+</nav>
+
+<main>
+<section id="home">
+<div class="card">
+<h2>Bem-vindo(a)!</h2>
+<p>Aprenda inglês de forma simples e prática.</p>
+<p>Escolha uma lição e comece hoje!</p>
+<button onclick="show('lessons')">Começar a aprender</button>
+</div>
+<div class="card">
+<h2>Os nossos níveis</h2>
+<p>A1 - Beginner</p>
+<p>A2 - Elementary</p>
+<p>B1 - Intermediate</p>
+<p>B2 - Upper Intermediate</p>
+</div>
+<div class="card">
+<h2>O teu progresso</h2>
+<p id="progress">0 lições concluídas</p>
+</div>
+</section>
+
+<section id="lessons" class="hidden">
+<h2>As nossas lições</h2>
+<div class="card">
+<h3>Lesson 1: Greetings</h3>
+<p>Saudações em inglês</p>
+<button onclick="lesson(0)">Estudar</button>
+</div>
+<div class="card">
+<h3>Lesson 2: Introductions</h3>
+<p>Apresentações</p>
+<button onclick="lesson(1)">Estudar</button>
+</div>
+<div class="card">
+<h3>Lesson 3: Numbers</h3>
+<p>Números em inglês</p>
+<button onclick="lesson(2)">Estudar</button>
+</div>
+</section>
+
+<section id="study" class="hidden">
+<h2 id="lessonTitle"></h2>
+<div id="words"></div>
+<p><small>As traduções em Emakhuwa serão acrescentadas posteriormente.</small></p>
+<button onclick="finish()">Concluir lição</button>
+</section>
+
+<section id="quiz" class="hidden">
+<h2>Test your English!</h2>
+<div class="card">
+<p>What does "Hello" mean?</p>
+<button class="option" onclick="check('Adeus')">Adeus</button>
+<button class="option" onclick="check('Olá')">Olá</button>
+<button class="option" onclick="check('Obrigado')">Obrigado</button>
+<p id="feedback"></p>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<h2>Perfil do estudante</h2>
+<div class="card">
+<label>O teu nome:</label>
+<input id="student" placeholder="Escreve o teu nome" style="width:100%;padding:12px;margin:12px 0">
+<button onclick="saveName()">Guardar nome</button>
+<p id="welcome"></p>
+</div>
+</section>
+</main>
+
+<footer>
+ENGLISH NA EMAKHUWA © 2026<br>
+Aprender inglês, uma palavra de cada vez.
+</footer>
+
+<script>
+const data=[
+{title:"Greetings",words:[["Hello","Olá"],["Good morning","Bom dia"],["Good afternoon","Boa tarde"],["Good evening","Boa noite"],["Goodbye","Até logo"]]},
+{title:"Introductions",words:[["What is your name?","Qual é o teu nome?"],["My name is...","O meu nome é..."],["How are you?","Como estás?"],["I am fine","Estou bem"]]},
+{title:"Numbers",words:[["One","Um"],["Two","Dois"],["Three","Três"],["Four","Quatro"],["Five","Cinco"]]}
+];
+let current=0;
+let completed=JSON.parse(localStorage.getItem("completed")||"[]");
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+function lesson(i){
+current=i;
+document.getElementById("lessonTitle").textContent=data[i].title;
+document.getElementById("words").innerHTML=data[i].words.map(w=>`<div class="word"><strong>${w[0]}</strong>${w[1]}</div>`).join("");
+show("study");
+}
+function finish(){
+if(!completed.includes(current)){
+completed.push(current);
+localStorage.setItem("completed",JSON.stringify(completed));
+}
+updateProgress();
+show("home");
+}
+function updateProgress(){
+document.getElementById("progress").textContent=completed.length+" lições concluídas";
+}
+function check(answer){
+document.getElementById("feedback").textContent=answer==="Olá"?"Muito bem! Resposta correta!":"Tenta novamente!";
+}
+function saveName(){
+let n=document.getElementById("student").value;
+document.getElementById("welcome").textContent="Bem-vindo(a), "+n+"!";
+localStorage.setItem("student",n);
+}
+updateProgress();
+</script>
+</body>
+</html>
