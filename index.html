@@ -4,268 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#58cc02">
-<title>English ni Emakhuwa</title>
+<meta name="theme-color" content="#102A43">
+<title>English ni Emakhuwa | Dicionário</title>
 
 <style>
 :root {
-  --green: #58cc02;
-  --dark: #269900;
-  --ink: #263238;
-  --muted: #718087;
-  --line: #e5e9eb;
-  --bg: #f7f9fa;
-  --blue: #1cb0f6;
-  --orange: #ff9600;
+  --navy:#102A43;
+  --green:#00A878;
+  --gold:#F4B942;
+  --bg:#F5F7FA;
+  --white:#FFFFFF;
+  --text:#243B53;
+  --muted:#627D98;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
-
-header {
-  background: white;
-  padding: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+header{
+  background:linear-gradient(135deg,#102A43,#174B68);
+  color:white;
+  padding:25px 18px 30px;
+  text-align:center;
+  border-bottom:5px solid var(--green);
 }
-
-.logo {
-  color: var(--dark);
-  font-size: 19px;
-  font-weight: 900;
+.flags{font-size:30px;margin-bottom:8px}
+header h1{margin:5px 0;font-size:25px}
+header p{margin:8px 0 0;color:#d8e6ef;font-size:14px}
+.container{max-width:900px;margin:auto;padding:20px 15px}
+.search-box{
+  background:white;padding:17px;border-radius:16px;
+  box-shadow:0 4px 15px #102a4312;margin-top:-5px;
 }
-
-.stats {
-  font-weight: bold;
+.search-box label{font-size:13px;font-weight:bold;color:var(--navy)}
+.search-row{display:flex;gap:8px;margin-top:10px}
+input{
+  width:100%;padding:14px;border:1px solid #d5dee7;
+  border-radius:10px;font-size:16px;outline:none;
 }
-
-.stats b { color: var(--orange); }
-
-.container {
-  max-width: 1050px;
-  margin: auto;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 20px;
+input:focus{border:2px solid var(--green)}
+button{
+  border:0;cursor:pointer;border-radius:10px;
+  font-weight:bold;
 }
-
-nav button {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 5px 0;
-  text-align: left;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  color: #65747b;
-  font-weight: bold;
-  cursor: pointer;
+.search-button{background:var(--green);color:white;padding:0 18px}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:25px 0 12px;
 }
-
-nav button.active,
-nav button:hover {
-  background: #e8fad8;
-  color: var(--dark);
+.section-title h2{font-size:19px;color:var(--navy);margin:0}
+.count{font-size:12px;color:var(--muted)}
+.letters{
+  display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 20px;
 }
-
-main { min-width: 0; }
-
-.hero {
-  background: linear-gradient(120deg,#eaffd9,#f4ffe9);
-  border: 2px solid #c6efa3;
-  border-radius: 20px;
-  padding: 25px;
-  margin-bottom: 18px;
+.letter{
+  background:white;color:var(--navy);padding:9px 12px;
+  border:1px solid #dce5ec;border-radius:8px;
 }
-
-.hero h1 {
-  font-size: 30px;
-  margin: 12px 0;
+.letter.active,.letter:hover{background:var(--green);color:white}
+.word-card{
+  background:white;border-radius:14px;padding:17px;
+  margin-bottom:12px;border-left:4px solid var(--green);
+  box-shadow:0 3px 12px #102a430d;
 }
-
-.hero p {
-  color: #586a61;
-  line-height: 1.5;
+.word-top{display:flex;justify-content:space-between;gap:10px}
+.word{font-size:20px;font-weight:bold;color:var(--navy)}
+.type{font-size:12px;color:var(--muted);margin-top:5px}
+.translation{
+  font-size:19px;color:#00865f;font-weight:bold;margin-top:14px;
 }
-
-.card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px;
-  margin: 15px 0;
+.pronunciation{font-size:13px;color:var(--muted);margin-top:7px}
+.audio{
+  background:#e7f7f1;color:#00865f;padding:8px 11px;
+  font-size:13px;margin-top:8px;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
+.audio:hover{background:#c9eee1}
+.divider{height:1px;background:#edf1f5;margin:13px 0}
+.empty{
+  background:white;text-align:center;padding:30px;
+  border-radius:14px;color:var(--muted);
 }
-
-.lesson {
-  border: 2px solid var(--line);
-  border-radius: 15px;
-  padding: 15px;
+footer{
+  text-align:center;padding:25px 15px;color:var(--muted);
+  font-size:12px;
 }
-
-.lesson h3 { margin: 10px 0; }
-
-button {
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.primary {
-  background: var(--green);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 13px 18px;
-  font-weight: bold;
-  box-shadow: 0 4px 0 var(--dark);
-}
-
-.primary:active {
-  transform: translateY(2px);
-}
-
-.wide { width: 100%; }
-
-.secondary {
-  background: #eaf5ff;
-  color: #1474a6;
-  border: none;
-  border-radius: 12px;
-  padding: 12px;
-  font-weight: bold;
-}
-
-.progress {
-  height: 13px;
-  background: #e9edef;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.progress div {
-  height: 100%;
-  width: 0%;
-  background: var(--green);
-}
-
-.word {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.word strong {
-  display: block;
-  font-size: 17px;
-}
-
-.word small {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.sound {
-  background: #eaf7ff;
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 18px;
-}
-
-.field {
-  width: 100%;
-  padding: 13px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  margin: 10px 0;
-  font-size: 16px;
-}
-
-.answer {
-  width: 100%;
-  padding: 14px;
-  margin: 7px 0;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  text-align: left;
-  font-weight: bold;
-}
-
-.answer.correct {
-  background: #eaffdf;
-  border-color: var(--green);
-}
-
-.answer.wrong {
-  background: #fff0f0;
-  border-color: red;
-}
-
-.hidden { display: none !important; }
-
-.notice {
-  background: #fff8e8;
-  border: 1px solid #ffe1a6;
-  border-radius: 12px;
-  padding: 13px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #785300;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #859197;
-  font-size: 13px;
-}
-
-@media(max-width:700px) {
-  .container {
-    display: block;
-    padding: 12px;
-  }
-
-  .container nav {
-    display: flex;
-    overflow-x: auto;
-    gap: 5px;
-  }
-
-  nav button {
-    min-width: max-content;
-    width: auto;
-    padding: 11px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 { font-size: 24px; }
-  .logo { font-size: 15px; }
+@media(max-width:480px){
+  header h1{font-size:22px}
+  .search-row{flex-direction:column}
+  .search-button{padding:13px}
 }
 </style>
 </head>
@@ -273,672 +102,213 @@ footer {
 <body>
 
 <header>
-  <div class="logo">🌍 ENGLISH NI EMAKHUWA</div>
-  <div class="stats">
-    🔥 <b id="streak">0</b>
-    ⭐ <b id="points">0</b>
-  </div>
+  <div class="flags">🇬🇧 🇲🇿</div>
+  <h1>English ni Emakhuwa</h1>
+  <p>Dicionário bilingue · English – Emakhuwa</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<nav>
-  <button class="active" onclick="go('home',this)">🏠 Início</button>
-  <button onclick="go('lessons',this)">📚 Lições</button>
-  <button onclick="go('quiz',this)">🎯 Exercícios</button>
-  <button onclick="go('dictionary',this)">📖 Dicionário</button>
-  <button onclick="go('videos',this)">🎬 Vídeos</button>
-  <button onclick="go('profile',this)">👤 Perfil</button>
-</nav>
+  <section class="search-box">
+    <label for="search">PESQUISAR PALAVRA EM INGLÊS OU EMAKHUWA</label>
+    <div class="search-row">
+      <input id="search" type="search"
+        placeholder="Escreva uma palavra..."
+        oninput="renderDictionary()">
+      <button class="search-button" onclick="renderDictionary()">Pesquisar</button>
+    </div>
+  </section>
 
-<main>
-
-<!-- INÍCIO -->
-
-<section id="home">
-
-<div class="hero">
-  <h1>Aprende inglês passo a passo! 🌱</h1>
-  <p>
-    Aprende inglês com apoio do português
-    e da língua Emakhuwa.
-  </p>
-  <button class="primary" onclick="go('lessons')">
-    Começar a aprender
-  </button>
-</div>
-
-<div class="card">
-  <h2>O teu progresso</h2>
-  <p id="progressText">0 de 6 lições concluídas</p>
-  <div class="progress">
-    <div id="progressBar"></div>
+  <div class="section-title">
+    <h2>📖 Dicionário</h2>
+    <span class="count" id="count"></span>
   </div>
-</div>
 
-<div class="card">
-  <h2>Continuar a aprender</h2>
-  <div id="homeLessons" class="grid"></div>
-</div>
+  <p style="font-size:13px;color:#627D98">
+    Palavras organizadas alfabeticamente pela palavra inglesa.
+    Selecione uma palavra para ouvir a pronúncia.
+  </p>
 
-<div class="card">
-  <h2>💡 Palavra do dia</h2>
-  <h3>Beautiful</h3>
-  <p>Bonito / Bonita</p>
-  <button class="secondary" onclick="speak('Beautiful')">
-    🔊 Ouvir pronúncia
-  </button>
-</div>
-
-</section>
-
-<!-- LIÇÕES -->
-
-<section id="lessons" class="hidden">
-
-<div class="hero">
-  <h1>As tuas lições 📚</h1>
-  <p>Começa pelo nível A1 e desenvolve o teu inglês.</p>
-</div>
-
-<div id="lessonList" class="grid"></div>
-
-</section>
-
-<!-- ESTUDAR -->
-
-<section id="study" class="hidden">
-
-<button class="secondary" onclick="go('lessons')">
-  ← Voltar
-</button>
-
-<div class="card">
-
-<h2 id="studyTitle"></h2>
-<p id="studyDesc"></p>
-
-<div id="words"></div>
-
-<div class="notice">
-  As traduções em Emakhuwa devem ser
-  verificadas por falantes competentes
-  antes de serem publicadas.
-</div>
-
-<br>
-
-<button class="primary wide" onclick="finishLesson()">
-  Concluir lição ✓
-</button>
-
-</div>
-</section>
-
-<!-- EXERCÍCIOS -->
-
-<section id="quiz" class="hidden">
-
-<div class="hero">
-  <h1>Testa o teu inglês! 🎯</h1>
-  <p>Responde correctamente e ganha pontos.</p>
-</div>
-
-<div class="card">
-
-<p id="counter"></p>
-
-<h2 id="question"></h2>
-
-<div id="answers"></div>
-
-<p id="feedback"></p>
-
-<button class="primary wide" id="next"
-onclick="nextQ()" disabled>
-  Próxima pergunta
-</button>
-
-</div>
-
-</section>
-
-<!-- DICIONÁRIO -->
-
-<section id="dictionary" class="hidden">
-
-<div class="hero">
-  <h1>Dicionário 📖</h1>
-  <p>Pesquisa palavras em inglês.</p>
-</div>
-
-<div class="card">
-
-<input
-  id="search"
-  class="field"
-  placeholder="Pesquisar palavra..."
-  oninput="renderDictionary()">
-
-<div id="dict"></div>
-
-</div>
-</section>
-
-<!-- VÍDEOS -->
-
-<section id="videos" class="hidden">
-
-<div class="hero">
-  <h1>Vídeos de aulas 🎬</h1>
-  <p>Aprende inglês através de vídeos.</p>
-</div>
-
-<div class="card">
-
-<h2>Biblioteca de vídeos</h2>
-
-<p>Em breve, poderás encontrar aqui
-as aulas em vídeo do English ni Emakhuwa.</p>
-
-<div id="videoList"></div>
-
-<div class="notice">
-  Os vídeos serão adicionados quando
-  forem disponibilizados links do YouTube.
-</div>
-
-</div>
-</section>
-
-<!-- PERFIL -->
-
-<section id="profile" class="hidden">
-
-<div class="hero">
-  <h1>Perfil do estudante 👤</h1>
-  <p>Acompanha o teu progresso.</p>
-</div>
-
-<div class="card">
-
-<label>O teu nome:</label>
-
-<input id="student" class="field"
-placeholder="Escreve o teu nome">
-
-<button class="primary" onclick="saveProfile()">
-  Guardar perfil
-</button>
-
-<p id="profileMsg"></p>
-<p id="stats"></p>
-
-<div class="notice">
-  Este perfil guarda os dados apenas
-  neste navegador. Para contas com
-  palavra-passe e sincronização entre
-  dispositivos será necessária uma base
-  de dados.
-</div>
-
-</div>
-</section>
+  <div class="letters" id="letters"></div>
+  <div id="dictionary"></div>
 
 </main>
-</div>
 
 <footer>
-ENGLISH NI EMAKHUWA © 2026<br>
-Aprender inglês, valorizar as línguas moçambicanas.
+  🇬🇧 English ni Emakhuwa 🇲🇿<br>
+  Projecto de aprendizagem de línguas
 </footer>
 
 <script>
-
-const lessons = [
-
-{
-title:"Greetings",
-desc:"Saudações e cumprimentos",
-words:[
-["Hello","Olá"],
-["Good morning","Bom dia"],
-["Good afternoon","Boa tarde"],
-["Good evening","Boa noite"],
-["Goodbye","Até logo"],
-["Thank you","Obrigado(a)"]
-]
-},
-
-{
-title:"Introducing Yourself",
-desc:"Como apresentar-se",
-words:[
-["What is your name?","Qual é o teu nome?"],
-["My name is...","O meu nome é..."],
-["How are you?","Como estás?"],
-["I am fine","Estou bem"],
-["Nice to meet you","Prazer em conhecer-te"]
-]
-},
-
-{
-title:"Numbers",
-desc:"Números em inglês",
-words:[
-["One","Um"],
-["Two","Dois"],
-["Three","Três"],
-["Four","Quatro"],
-["Five","Cinco"],
-["Six","Seis"],
-["Seven","Sete"],
-["Eight","Oito"],
-["Nine","Nove"],
-["Ten","Dez"]
-]
-},
-
-{
-title:"Family",
-desc:"A família",
-words:[
-["Mother","Mãe"],
-["Father","Pai"],
-["Sister","Irmã"],
-["Brother","Irmão"],
-["Son","Filho"],
-["Daughter","Filha"]
-]
-},
-
-{
-title:"At School",
-desc:"Na escola",
-words:[
-["School","Escola"],
-["Teacher","Professor"],
-["Student","Estudante"],
-["Book","Livro"],
-["Pen","Caneta"],
-["Classroom","Sala de aula"]
-]
-},
-
-{
-title:"Everyday Actions",
-desc:"Acções do dia a dia",
-words:[
-["Eat","Comer"],
-["Drink","Beber"],
-["Read","Ler"],
-["Write","Escrever"],
-["Study","Estudar"],
-["Work","Trabalhar"]
-]
-}
-
+// Base inicial de palavras do índice English–Nahara.
+// Acrescente as restantes entradas do livro nesta lista.
+const words = [
+ {en:"abandon",ipa:"/əˈbændən/",em:"ohiwananeya",type:"verb"},
+ {en:"abdomen",ipa:"/ˈæbdəmən/",em:"erukulu",type:"noun"},
+ {en:"abound",ipa:"/əˈbaʊnd/",em:"khazirere; opuhuwa",type:"adjective / verb"},
+ {en:"above",ipa:"/əˈbʌv/",em:"vazulu va",type:"preposition"},
+ {en:"Abraham",ipa:"/ˈeɪbrəhæm/",em:"Iprahima",type:"noun"},
+ {en:"abscess",ipa:"/ˈæbses/",em:"nalipwe",type:"noun"},
+ {en:"abstain",ipa:"/əbˈsteɪn/",em:"okhotta",type:"verb"},
+ {en:"accompany",ipa:"/əˈkʌmpəni/",em:"ovelela",type:"verb"},
+ {en:"account",ipa:"/əˈkaʊnt/",em:"yoolepiya",type:"noun"},
+ {en:"accumulate",ipa:"/əˈkjuːmjəleɪt/",em:"ozarihela; wunkela",type:"verb"},
+ {en:"accuse",ipa:"/əˈkjuːz/",em:"ohimyakaza; omootheriya; wakanyera",type:"verb"},
+ {en:"adversary",ipa:"/ˈædvəsəri/",em:"nwanani",type:"noun"},
+ {en:"advise",ipa:"/ədˈvaɪz/",em:"olaka",type:"verb"},
+ {en:"after",ipa:"/ˈɑːftə/",em:"nuumala",type:"preposition"},
+ {en:"afternoon",ipa:"/ˌɑːftəˈnuːn/",em:"nzuwa; nootthekuwa",type:"noun"},
+ {en:"alive",ipa:"/əˈlaɪv/",em:"ohana nkumi",type:"adjective"},
+ {en:"all",ipa:"/ɔːl/",em:"otheene",type:"adjective"},
+ {en:"allow",ipa:"/əˈlaʊ/",em:"otthuniha",type:"verb"},
+ {en:"alone",ipa:"/əˈləʊn/",em:"meekhawe",type:"adverb"},
+ {en:"already",ipa:"/ɔːlˈredi/",em:"naanano; nkina",type:"adverb"},
+ {en:"also",ipa:"/ˈɔːlsəʊ/",em:"navetho",type:"adverb"},
+ {en:"alter",ipa:"/ˈɔːltə/",em:"ovirikaniha",type:"verb"},
+ {en:"although",ipa:"/ɔːlˈðəʊ/",em:"onunkalaru",type:"conjunction"},
+ {en:"always",ipa:"/ˈɔːlweɪz/",em:"mahiku oteene",type:"adverb"},
+ {en:"amulet",ipa:"/ˈæmjələt/",em:"ehirizi; ntthukela",type:"noun"},
+ {en:"amulet for baby's neck",ipa:"/ˈæmjələt fə ˈbeɪbiz nek/",em:"nkhova",type:"noun"},
+ {en:"ancestor",ipa:"/ˈænsestə/",em:"marehemu",type:"noun"},
+ {en:"adultery",ipa:"/əˈdʌltəri/",em:"oraruwa",type:"noun"},
+ {en:"and",ipa:"/ænd/",em:"ni",type:"conjunction"},
+ {en:"anemia",ipa:"/əˈniːmiə/",em:"nasafura",type:"noun"},
+ {en:"angel",ipa:"/ˈeɪndʒəl/",em:"nlaayka",type:"noun"},
+ {en:"angel of death",ipa:"/ˈeɪndʒəl əv deθ/",em:"Ezirayili",type:"noun"},
+ {en:"animal",ipa:"/ˈænɪməl/",em:"enama",type:"noun"},
+ {en:"animal hide",ipa:"/ˈænɪməl haɪd/",em:"ekattakha",type:"noun"},
+ {en:"animal track",ipa:"/ˈænɪməl træk/",em:"nlila",type:"noun"},
+ {en:"announce",ipa:"/əˈnaʊns/",em:"olaleya",type:"verb"},
+ {en:"annoy",ipa:"/əˈnɔɪ/",em:"oxatiyari",type:"verb"},
+ {en:"another",ipa:"/əˈnʌðə/",em:"akina; nkina",type:"pronoun"},
+ {en:"answer",ipa:"/ˈɑːnsə/",em:"waakhula",type:"verb"},
+ {en:"ant, big",ipa:"/ænt/",em:"ephepheezu",type:"noun"},
+ {en:"ant, small",ipa:"/ænt/",em:"eneneele",type:"noun"},
+ {en:"antelope",ipa:"/ˈæntɪləʊp/",em:"ekhuulu",type:"noun"},
+ {en:"antenna",ipa:"/ænˈtenə/",em:"nteena",type:"noun"},
+ {en:"approach",ipa:"/əˈprəʊtʃ/",em:"waattamela",type:"verb"},
+ {en:"appropriate",ipa:"/əˈprəʊpriət/",em:"yookhalela",type:"adjective"},
+ {en:"argue",ipa:"/ˈɑːɡjuː/",em:"omanana; onyakulihana; owanela",type:"verb"},
+ {en:"argument",ipa:"/ˈɑːɡjumənt/",em:"okootta",type:"noun"},
+ {en:"arm",ipa:"/ɑːm/",em:"moono",type:"noun"},
+ {en:"armpit",ipa:"/ˈɑːmpɪt/",em:"nikaphwa",type:"noun"},
+ {en:"army",ipa:"/ˈɑːmi/",em:"atoropa",type:"noun"},
+ {en:"arrange",ipa:"/əˈreɪndʒ/",em:"olokiha",type:"verb"},
+ {en:"arrive",ipa:"/əˈraɪv/",em:"ophiya",type:"verb"},
+ {en:"ascend",ipa:"/əˈsend/",em:"owelela",type:"verb"},
+ {en:"ash",ipa:"/æʃ/",em:"ettuura",type:"noun"},
+ {en:"ask",ipa:"/ɑːsk/",em:"okoha",type:"verb"}
 ];
 
-const questions = [
+let selectedLetter = "ALL";
 
-{
-q:'What does "Hello" mean?',
-a:["Adeus","Olá","Obrigado"],
-c:1
-},
-
-{
-q:'What is the English word for Mãe?',
-a:["Father","Mother","Brother"],
-c:1
-},
-
-{
-q:'What number is Three?',
-a:["Dois","Três","Quatro"],
-c:1
-},
-
-{
-q:'Complete: My name ___ Ana.',
-a:["am","are","is"],
-c:2
-},
-
-{
-q:'What does Book mean?',
-a:["Caneta","Livro","Escola"],
-c:1
+function normalize(value){
+ return value.toLowerCase().normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"").trim();
 }
 
-];
-
-let completed =
-JSON.parse(localStorage.getItem("enEmDone") || "[]");
-
-let points =
-Number(localStorage.getItem("enEmPoints") || 0);
-
-let name =
-localStorage.getItem("enEmName") || "";
-
-let current = 0;
-let qi = 0;
-let score = 0;
-let answered = false;
-
-function go(id,button) {
-
-  document.querySelectorAll("main section")
-  .forEach(s => s.classList.add("hidden"));
-
-  document.getElementById(id)
-  .classList.remove("hidden");
-
-  document.querySelectorAll("nav button")
-  .forEach(b => b.classList.remove("active"));
-
-  if(button) button.classList.add("active");
-
-  if(id==="quiz") startQuiz();
-  if(id==="dictionary") renderDictionary();
-  if(id==="profile") refreshProfile();
-
-  window.scrollTo(0,0);
+function speak(text, language){
+ if(!("speechSynthesis" in window)){
+   alert("Este navegador não suporta áudio.");
+   return;
+ }
+ speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = language;
+ utterance.rate = 0.85;
+ speechSynthesis.speak(utterance);
 }
 
-function makeCard(l,i) {
+function createLetters(){
+ const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+ const area = document.getElementById("letters");
+ area.innerHTML = "";
 
-  return `
-  <div class="lesson">
-    <small>A1 · LIÇÃO ${i+1}</small>
-    <h3>${l.title}</h3>
-    <p>${l.desc}</p>
-    <button class="primary wide"
-    onclick="openLesson(${i})">
-    ${completed.includes(i)?"Rever":"Estudar"}
+ const all = document.createElement("button");
+ all.className = "letter active";
+ all.textContent = "Todas";
+ all.onclick = () => {
+   selectedLetter = "ALL";
+   createLetters();
+   renderDictionary();
+ };
+ area.appendChild(all);
+
+ letters.forEach(letter=>{
+   const btn = document.createElement("button");
+   btn.className = "letter";
+   btn.textContent = letter;
+   btn.onclick = ()=>{
+     selectedLetter = letter;
+     createLetters();
+     renderDictionary();
+   };
+   if(selectedLetter === letter) btn.classList.add("active");
+   area.appendChild(btn);
+ });
+
+ if(selectedLetter === "ALL") all.classList.add("active");
+}
+
+function renderDictionary(){
+ const query = normalize(document.getElementById("search").value);
+ const container = document.getElementById("dictionary");
+
+ const filtered = words
+ .filter(item=>{
+   const matchesSearch =
+     normalize(item.en).includes(query) ||
+     normalize(item.em).includes(query);
+   const matchesLetter =
+     selectedLetter === "ALL" ||
+     item.en.toUpperCase().startsWith(selectedLetter);
+   return matchesSearch && matchesLetter;
+ })
+ .sort((a,b)=>a.en.localeCompare(b.en));
+
+ document.getElementById("count").textContent =
+   filtered.length + " palavras encontradas";
+
+ if(filtered.length === 0){
+   container.innerHTML =
+    '<div class="empty">Nenhuma palavra encontrada. Tente outra pesquisa.</div>';
+   return;
+ }
+
+ container.innerHTML = filtered.map(item=>`
+  <article class="word-card">
+    <div class="word-top">
+      <div>
+        <div class="word">${item.en}</div>
+        <div class="type">${item.type}</div>
+      </div>
+      <button class="audio"
+        onclick="speak('${item.en.replace(/'/g,"\\'")}','en-GB')">
+        🔊 Ouvir inglês
+      </button>
+    </div>
+
+    <div class="pronunciation">
+      🇬🇧 Pronúncia britânica: ${item.ipa}
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="font-size:12px;color:#627D98">🇲🇿 EMAKHUWA</div>
+    <div class="translation">${item.em}</div>
+    <div class="pronunciation">
+      Pronúncia escrita: ${item.em}
+    </div>
+    <button class="audio"
+      onclick="speak('${item.em.replace(/'/g,"\\'")}','pt-MZ')">
+      🔊 Ouvir Emakhuwa*
     </button>
-  </div>`;
-
+  </article>
+ `).join("");
 }
 
-function renderLessons() {
-
-  document.getElementById("lessonList")
-  .innerHTML = lessons.map(makeCard).join("");
-
-  document.getElementById("homeLessons")
-  .innerHTML = lessons.slice(0,2).map(makeCard).join("");
-
-}
-
-function openLesson(i) {
-
-  current=i;
-
-  const l=lessons[i];
-
-  document.getElementById("studyTitle")
-  .textContent=l.title;
-
-  document.getElementById("studyDesc")
-  .textContent=l.desc;
-
-  document.getElementById("words").innerHTML =
-  l.words.map(w=>`
-
-  <div class="word">
-
-    <div>
-      <strong>${w[0]}</strong>
-      <small>
-        Português: ${w[1]}<br>
-        Emakhuwa: tradução por validar
-      </small>
-    </div>
-
-    <button class="sound"
-    onclick="speak('${w[0]}')">🔊</button>
-
-  </div>
-
-  `).join("");
-
-  go("study");
-
-}
-
-function finishLesson() {
-
-  if(!completed.includes(current)) {
-
-    completed.push(current);
-    points+=10;
-
-    localStorage.setItem(
-      "enEmDone",
-      JSON.stringify(completed)
-    );
-
-    localStorage.setItem("enEmPoints",points);
-
-  }
-
-  refreshProgress();
-  go("lessons");
-
-}
-
-function refreshProgress() {
-
-  document.getElementById("progressText")
-  .textContent=completed.length+" de 6 lições concluídas";
-
-  document.getElementById("progressBar")
-  .style.width=(completed.length/6*100)+"%";
-
-  document.getElementById("points")
-  .textContent=points;
-
-  document.getElementById("streak")
-  .textContent=completed.length ? 1 : 0;
-
-}
-
-function speak(word) {
-
-  if(!("speechSynthesis" in window)) {
-    alert("Áudio não disponível neste navegador.");
-    return;
-  }
-
-  speechSynthesis.cancel();
-
-  const utterance =
-  new SpeechSynthesisUtterance(word);
-
-  utterance.lang="en-GB";
-  utterance.rate=0.88;
-
-  speechSynthesis.speak(utterance);
-
-}
-
-function startQuiz() {
-
-  qi=0;
-  score=0;
-  showQuestion();
-
-}
-
-function showQuestion() {
-
-  answered=false;
-
-  const q=questions[qi];
-
-  document.getElementById("counter")
-  .textContent="Pergunta "+(qi+1)+" de "+questions.length;
-
-  document.getElementById("question")
-  .textContent=q.q;
-
-  document.getElementById("feedback")
-  .textContent="";
-
-  document.getElementById("next").disabled=true;
-
-  document.getElementById("next").textContent=
-  qi===questions.length-1?"Ver resultado":"Próxima pergunta";
-
-  document.getElementById("answers").innerHTML =
-  q.a.map((a,i)=>`
-
-  <button class="answer"
-  onclick="answerQuestion(${i},this)">
-  ${a}
-  </button>
-
-  `).join("");
-
-}
-
-function answerQuestion(i,el) {
-
-  if(answered) return;
-
-  answered=true;
-
-  const q=questions[qi];
-
-  const buttons=document.querySelectorAll(".answer");
-
-  buttons[q.c].classList.add("correct");
-
-  if(i===q.c) {
-
-    score+=10;
-
-    document.getElementById("feedback")
-    .textContent="Muito bem! +10 pontos!";
-
-  } else {
-
-    el.classList.add("wrong");
-
-    document.getElementById("feedback")
-    .textContent="Resposta incorrecta. Tenta novamente na próxima ronda.";
-
-  }
-
-  document.getElementById("next").disabled=false;
-
-}
-
-function nextQ() {
-
-  if(!answered) return;
-
-  if(qi<questions.length-1) {
-
-    qi++;
-    showQuestion();
-
-  } else {
-
-    points+=score;
-
-    localStorage.setItem("enEmPoints",points);
-
-    refreshProgress();
-
-    document.getElementById("question")
-    .textContent="Teste concluído! Acertaste "+(score/10)+" de "+questions.length+" perguntas.";
-
-    document.getElementById("answers").innerHTML="";
-
-    document.getElementById("feedback")
-    .textContent="O teu resultado foi guardado.";
-
-    document.getElementById("next")
-    .textContent="Repetir teste";
-
-    document.getElementById("next").onclick=()=>{
-      document.getElementById("next").onclick=nextQ;
-      startQuiz();
-    };
-
-  }
-
-}
-
-function renderDictionary() {
-
-  const term =
-  document.getElementById("search").value.toLowerCase();
-
-  const all =
-  lessons.flatMap(l=>l.words)
-  .filter(w=>(w[0]+" "+w[1]).toLowerCase().includes(term));
-
-  document.getElementById("dict").innerHTML =
-  all.map(w=>`
-
-  <div class="word">
-    <div>
-      <strong>${w[0]}</strong>
-      <small>
-        Português: ${w[1]}<br>
-        Emakhuwa: tradução por validar
-      </small>
-    </div>
-
-    <button class="sound"
-    onclick="speak('${w[0]}')">🔊</button>
-
-  </div>
-
-  `).join("");
-
-}
-
-function saveProfile() {
-
-  name=document.getElementById("student").value.trim();
-
-  if(!name) {
-    document.getElementById("profileMsg")
-    .textContent="Escreve o teu nome.";
-    return;
-  }
-
-  localStorage.setItem("enEmName",name);
-
-  refreshProfile();
-
-  document.getElementById("profileMsg")
-  .textContent="Perfil guardado com sucesso!";
-
-}
-
-function refreshProfile() {
-
-  document.getElementById("student").value=name;
-
-  document.getElementById("stats")
-  .textContent=
-  (name||"Estudante")+" · "+
-  completed.length+" lições concluídas · "+
-  points+" pontos";
-
-}
-
-renderLessons();
-refreshProgress();
-refreshProfile();
-
+createLetters();
+renderDictionary();
 </script>
 
 </body>
