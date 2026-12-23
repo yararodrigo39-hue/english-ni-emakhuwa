@@ -1,315 +1,267 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102A43">
-<title>English ni Emakhuwa | Dicionário</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102A43">
+  <title>English ni Emakhuwa — Vocabulário</title>
+  <style>
+    :root {
+      --navy: #102A43;
+      --navy-2: #174B68;
+      --green: #00A878;
+      --gold: #F4B942;
+      --warn-bg: #FFF3CD;
+      --warn-border: #D97706;
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --text: #243B53;
+      --muted: #627D98;
+      --line: #D5DEE7;
+    }
 
-<style>
-:root {
-  --navy:#102A43;
-  --green:#00A878;
-  --gold:#F4B942;
-  --bg:#F5F7FA;
-  --white:#FFFFFF;
-  --text:#243B53;
-  --muted:#627D98;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header{
-  background:linear-gradient(135deg,#102A43,#174B68);
-  color:white;
-  padding:25px 18px 30px;
-  text-align:center;
-  border-bottom:5px solid var(--green);
-}
-.flags{font-size:30px;margin-bottom:8px}
-header h1{margin:5px 0;font-size:25px}
-header p{margin:8px 0 0;color:#d8e6ef;font-size:14px}
-.container{max-width:900px;margin:auto;padding:20px 15px}
-.search-box{
-  background:white;padding:17px;border-radius:16px;
-  box-shadow:0 4px 15px #102a4312;margin-top:-5px;
-}
-.search-box label{font-size:13px;font-weight:bold;color:var(--navy)}
-.search-row{display:flex;gap:8px;margin-top:10px}
-input{
-  width:100%;padding:14px;border:1px solid #d5dee7;
-  border-radius:10px;font-size:16px;outline:none;
-}
-input:focus{border:2px solid var(--green)}
-button{
-  border:0;cursor:pointer;border-radius:10px;
-  font-weight:bold;
-}
-.search-button{background:var(--green);color:white;padding:0 18px}
-.section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;margin:25px 0 12px;
-}
-.section-title h2{font-size:19px;color:var(--navy);margin:0}
-.count{font-size:12px;color:var(--muted)}
-.letters{
-  display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 20px;
-}
-.letter{
-  background:white;color:var(--navy);padding:9px 12px;
-  border:1px solid #dce5ec;border-radius:8px;
-}
-.letter.active,.letter:hover{background:var(--green);color:white}
-.word-card{
-  background:white;border-radius:14px;padding:17px;
-  margin-bottom:12px;border-left:4px solid var(--green);
-  box-shadow:0 3px 12px #102a430d;
-}
-.word-top{display:flex;justify-content:space-between;gap:10px}
-.word{font-size:20px;font-weight:bold;color:var(--navy)}
-.type{font-size:12px;color:var(--muted);margin-top:5px}
-.translation{
-  font-size:19px;color:#00865f;font-weight:bold;margin-top:14px;
-}
-.pronunciation{font-size:13px;color:var(--muted);margin-top:7px}
-.audio{
-  background:#e7f7f1;color:#00865f;padding:8px 11px;
-  font-size:13px;margin-top:8px;
-}
-.audio:hover{background:#c9eee1}
-.divider{height:1px;background:#edf1f5;margin:13px 0}
-.empty{
-  background:white;text-align:center;padding:30px;
-  border-radius:14px;color:var(--muted);
-}
-footer{
-  text-align:center;padding:25px 15px;color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:480px){
-  header h1{font-size:22px}
-  .search-row{flex-direction:column}
-  .search-button{padding:13px}
-}
-</style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #FFFFFF;
+      text-align: center;
+      padding: 28px 16px;
+      border-bottom: 5px solid var(--green);
+    }
+
+    .flags { font-size: 30px; line-height: 1.2; }
+    h1 { font-size: 26px; margin: 8px 0 4px; letter-spacing: 0.2px; }
+    header p { margin: 0; color: #DCE8EF; font-size: 14px; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+
+    .search-card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(16, 42, 67, 0.08);
+      border: 1px solid #E6EEF5;
+    }
+
+    .search-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    input[type="search"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+      background: #FAFBFD;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0, 168, 120, 0.14);
+      background: #FFFFFF;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 22px 0 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta h2 { font-size: 19px; color: var(--navy); margin: 0; }
+    .count { font-size: 13px; color: var(--muted); }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .item {
+      background: var(--card);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 9px rgba(16, 42, 67, 0.06);
+      overflow-wrap: anywhere;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .item.review {
+      border-left-color: var(--warn-border);
+      background: #FFFDF7;
+    }
+
+    .item strong {
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .gloss {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 3px;
+    }
+
+    .item small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .badge-review {
+      font-size: 10px;
+      font-weight: 700;
+      color: #92400E;
+      background: var(--warn-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      background: var(--card);
+      padding: 26px;
+      text-align: center;
+      border-radius: 12px;
+      color: var(--muted);
+      border: 1px solid #E6EEF5;
+    }
+
+    .note {
+      background: #FFF8E7;
+      border-left: 4px solid var(--gold);
+      padding: 13px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.55;
+      margin-top: 22px;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 22px 14px 30px;
+      font-size: 12px;
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="flags">🇬🇧 🇲🇿</div>
+    <h1>English ni Emakhuwa</h1>
+    <p>Vocabulário Emakhuwa-Enahara</p>
+  </header>
 
-<header>
-  <div class="flags">🇬🇧 🇲🇿</div>
-  <h1>English ni Emakhuwa</h1>
-  <p>Dicionário bilingue · English – Emakhuwa</p>
-</header>
-
-<main class="container">
-
-  <section class="search-box">
-    <label for="search">PESQUISAR PALAVRA EM INGLÊS OU EMAKHUWA</label>
-    <div class="search-row">
-      <input id="search" type="search"
-        placeholder="Escreva uma palavra..."
-        oninput="renderDictionary()">
-      <button class="search-button" onclick="renderDictionary()">Pesquisar</button>
-    </div>
-  </section>
-
-  <div class="section-title">
-    <h2>📖 Dicionário</h2>
-    <span class="count" id="count"></span>
-  </div>
-
-  <p style="font-size:13px;color:#627D98">
-    Palavras organizadas alfabeticamente pela palavra inglesa.
-    Selecione uma palavra para ouvir a pronúncia.
-  </p>
-
-  <div class="letters" id="letters"></div>
-  <div id="dictionary"></div>
-
-</main>
-
-<footer>
-  🇬🇧 English ni Emakhuwa 🇲🇿<br>
-  Projecto de aprendizagem de línguas
-</footer>
-
-<script>
-// Base inicial de palavras do índice English–Nahara.
-// Acrescente as restantes entradas do livro nesta lista.
-const words = [
- {en:"abandon",ipa:"/əˈbændən/",em:"ohiwananeya",type:"verb"},
- {en:"abdomen",ipa:"/ˈæbdəmən/",em:"erukulu",type:"noun"},
- {en:"abound",ipa:"/əˈbaʊnd/",em:"khazirere; opuhuwa",type:"adjective / verb"},
- {en:"above",ipa:"/əˈbʌv/",em:"vazulu va",type:"preposition"},
- {en:"Abraham",ipa:"/ˈeɪbrəhæm/",em:"Iprahima",type:"noun"},
- {en:"abscess",ipa:"/ˈæbses/",em:"nalipwe",type:"noun"},
- {en:"abstain",ipa:"/əbˈsteɪn/",em:"okhotta",type:"verb"},
- {en:"accompany",ipa:"/əˈkʌmpəni/",em:"ovelela",type:"verb"},
- {en:"account",ipa:"/əˈkaʊnt/",em:"yoolepiya",type:"noun"},
- {en:"accumulate",ipa:"/əˈkjuːmjəleɪt/",em:"ozarihela; wunkela",type:"verb"},
- {en:"accuse",ipa:"/əˈkjuːz/",em:"ohimyakaza; omootheriya; wakanyera",type:"verb"},
- {en:"adversary",ipa:"/ˈædvəsəri/",em:"nwanani",type:"noun"},
- {en:"advise",ipa:"/ədˈvaɪz/",em:"olaka",type:"verb"},
- {en:"after",ipa:"/ˈɑːftə/",em:"nuumala",type:"preposition"},
- {en:"afternoon",ipa:"/ˌɑːftəˈnuːn/",em:"nzuwa; nootthekuwa",type:"noun"},
- {en:"alive",ipa:"/əˈlaɪv/",em:"ohana nkumi",type:"adjective"},
- {en:"all",ipa:"/ɔːl/",em:"otheene",type:"adjective"},
- {en:"allow",ipa:"/əˈlaʊ/",em:"otthuniha",type:"verb"},
- {en:"alone",ipa:"/əˈləʊn/",em:"meekhawe",type:"adverb"},
- {en:"already",ipa:"/ɔːlˈredi/",em:"naanano; nkina",type:"adverb"},
- {en:"also",ipa:"/ˈɔːlsəʊ/",em:"navetho",type:"adverb"},
- {en:"alter",ipa:"/ˈɔːltə/",em:"ovirikaniha",type:"verb"},
- {en:"although",ipa:"/ɔːlˈðəʊ/",em:"onunkalaru",type:"conjunction"},
- {en:"always",ipa:"/ˈɔːlweɪz/",em:"mahiku oteene",type:"adverb"},
- {en:"amulet",ipa:"/ˈæmjələt/",em:"ehirizi; ntthukela",type:"noun"},
- {en:"amulet for baby's neck",ipa:"/ˈæmjələt fə ˈbeɪbiz nek/",em:"nkhova",type:"noun"},
- {en:"ancestor",ipa:"/ˈænsestə/",em:"marehemu",type:"noun"},
- {en:"adultery",ipa:"/əˈdʌltəri/",em:"oraruwa",type:"noun"},
- {en:"and",ipa:"/ænd/",em:"ni",type:"conjunction"},
- {en:"anemia",ipa:"/əˈniːmiə/",em:"nasafura",type:"noun"},
- {en:"angel",ipa:"/ˈeɪndʒəl/",em:"nlaayka",type:"noun"},
- {en:"angel of death",ipa:"/ˈeɪndʒəl əv deθ/",em:"Ezirayili",type:"noun"},
- {en:"animal",ipa:"/ˈænɪməl/",em:"enama",type:"noun"},
- {en:"animal hide",ipa:"/ˈænɪməl haɪd/",em:"ekattakha",type:"noun"},
- {en:"animal track",ipa:"/ˈænɪməl træk/",em:"nlila",type:"noun"},
- {en:"announce",ipa:"/əˈnaʊns/",em:"olaleya",type:"verb"},
- {en:"annoy",ipa:"/əˈnɔɪ/",em:"oxatiyari",type:"verb"},
- {en:"another",ipa:"/əˈnʌðə/",em:"akina; nkina",type:"pronoun"},
- {en:"answer",ipa:"/ˈɑːnsə/",em:"waakhula",type:"verb"},
- {en:"ant, big",ipa:"/ænt/",em:"ephepheezu",type:"noun"},
- {en:"ant, small",ipa:"/ænt/",em:"eneneele",type:"noun"},
- {en:"antelope",ipa:"/ˈæntɪləʊp/",em:"ekhuulu",type:"noun"},
- {en:"antenna",ipa:"/ænˈtenə/",em:"nteena",type:"noun"},
- {en:"approach",ipa:"/əˈprəʊtʃ/",em:"waattamela",type:"verb"},
- {en:"appropriate",ipa:"/əˈprəʊpriət/",em:"yookhalela",type:"adjective"},
- {en:"argue",ipa:"/ˈɑːɡjuː/",em:"omanana; onyakulihana; owanela",type:"verb"},
- {en:"argument",ipa:"/ˈɑːɡjumənt/",em:"okootta",type:"noun"},
- {en:"arm",ipa:"/ɑːm/",em:"moono",type:"noun"},
- {en:"armpit",ipa:"/ˈɑːmpɪt/",em:"nikaphwa",type:"noun"},
- {en:"army",ipa:"/ˈɑːmi/",em:"atoropa",type:"noun"},
- {en:"arrange",ipa:"/əˈreɪndʒ/",em:"olokiha",type:"verb"},
- {en:"arrive",ipa:"/əˈraɪv/",em:"ophiya",type:"verb"},
- {en:"ascend",ipa:"/əˈsend/",em:"owelela",type:"verb"},
- {en:"ash",ipa:"/æʃ/",em:"ettuura",type:"noun"},
- {en:"ask",ipa:"/ɑːsk/",em:"okoha",type:"verb"}
-];
-
-let selectedLetter = "ALL";
-
-function normalize(value){
- return value.toLowerCase().normalize("NFD")
- .replace(/[\u0300-\u036f]/g,"").trim();
-}
-
-function speak(text, language){
- if(!("speechSynthesis" in window)){
-   alert("Este navegador não suporta áudio.");
-   return;
- }
- speechSynthesis.cancel();
- const utterance = new SpeechSynthesisUtterance(text);
- utterance.lang = language;
- utterance.rate = 0.85;
- speechSynthesis.speak(utterance);
-}
-
-function createLetters(){
- const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
- const area = document.getElementById("letters");
- area.innerHTML = "";
-
- const all = document.createElement("button");
- all.className = "letter active";
- all.textContent = "Todas";
- all.onclick = () => {
-   selectedLetter = "ALL";
-   createLetters();
-   renderDictionary();
- };
- area.appendChild(all);
-
- letters.forEach(letter=>{
-   const btn = document.createElement("button");
-   btn.className = "letter";
-   btn.textContent = letter;
-   btn.onclick = ()=>{
-     selectedLetter = letter;
-     createLetters();
-     renderDictionary();
-   };
-   if(selectedLetter === letter) btn.classList.add("active");
-   area.appendChild(btn);
- });
-
- if(selectedLetter === "ALL") all.classList.add("active");
-}
-
-function renderDictionary(){
- const query = normalize(document.getElementById("search").value);
- const container = document.getElementById("dictionary");
-
- const filtered = words
- .filter(item=>{
-   const matchesSearch =
-     normalize(item.en).includes(query) ||
-     normalize(item.em).includes(query);
-   const matchesLetter =
-     selectedLetter === "ALL" ||
-     item.en.toUpperCase().startsWith(selectedLetter);
-   return matchesSearch && matchesLetter;
- })
- .sort((a,b)=>a.en.localeCompare(b.en));
-
- document.getElementById("count").textContent =
-   filtered.length + " palavras encontradas";
-
- if(filtered.length === 0){
-   container.innerHTML =
-    '<div class="empty">Nenhuma palavra encontrada. Tente outra pesquisa.</div>';
-   return;
- }
-
- container.innerHTML = filtered.map(item=>`
-  <article class="word-card">
-    <div class="word-top">
-      <div>
-        <div class="word">${item.en}</div>
-        <div class="type">${item.type}</div>
+  <main class="wrap">
+    <section class="search-card" aria-label="Pesquisa de vocabulário">
+      <div class="search-top">
+        <label for="q">PESQUISAR PALAVRA</label>
+        <button type="button" class="btn-clear" id="clearBtn">Limpar</button>
       </div>
-      <button class="audio"
-        onclick="speak('${item.en.replace(/'/g,"\\'")}','en-GB')">
-        🔊 Ouvir inglês
-      </button>
+      <input id="q" type="search" placeholder="Escreva uma palavra em Emakhuwa, Português ou Inglês..." autocomplete="off">
+      <div class="filters" role="group" aria-label="Filtros de entradas">
+        <button type="button" class="chip active" data-filter="all">Tudo</button>
+        <button type="button" class="chip" data-filter="vocab">Vocabulário</button>
+        <button type="button" class="chip" data-filter="grammar">Gramática / Índices</button>
+        <button type="button" class="chip" data-filter="review">Rever OCR</button>
+      </div>
+    </section>
+
+    <div class="meta">
+      <h2>📖 Vocabulário</h2>
+      <span class="count" id="count"></span>
     </div>
 
-    <div class="pronunciation">
-      🇬🇧 Pronúncia britânica: ${item.ipa}
+    <div class="list" id="list"></div>
+
+    <div class="note">
+      <b>Nota:</b> Esta lista foi extraída automaticamente do texto do livro. A digitalização/OCR pode conter erros de leitura e alguns fragmentos precisam de revisão por falantes de Emakhuwa-Enahara. A lista não deve ser considerada uma edição linguística validada.
     </div>
+  </main>
 
-    <div class="divider"></div>
+  <footer>🇬🇧 English ni Emakhuwa 🇲🇿</footer>
 
-    <div style="font-size:12px;color:#627D98">🇲🇿 EMAKHUWA</div>
-    <div class="translation">${item.em}</div>
-    <div class="pronunciation">
-      Pronúncia escrita: ${item.em}
-    </div>
-    <button class="audio"
-      onclick="speak('${item.em.replace(/'/g,"\\'")}','pt-MZ')">
-      🔊 Ouvir Emakhuwa*
-    </button>
-  </article>
- `).join("");
-}
-
-createLetters();
-renderDictionary();
-</script>
-
-</body>
-</html>
+  <script>
+    const RAW_WORDS = [
+      "1 • abrigo; shelter","1 • acordar; wake up","1 • adversário","1 • alto; high","1 • amadurecer","1 • amar; love","1 • amassar; knead","1 • animal; animal","1 • apunhalar; stab","1 • armazenar; store","1 • assaltar","1 • atar; tie","1 • aumentar","1 • azul; blue","1 • baixo","1 • barraco; hole","1 • bater; hit, beat","1 • borda; edge","1 • buscar; fetch","1 • cabeça; head","1 • caniço; reed","1 • canção; song","1 • chama; flame","1 • chapeou","1 • charco; puddle","1 • coisa; thing","1 • constipação","1 • costas; back","1 • crista-de-galo","1 • cultivar; cultivate","1 • dar parto; give","1 • desembrulhar","1 • dobrar; fold","1 • embondeiro","1 • emprego; job","1 • encher; fill","1 • entre; between","1 • escuro; dark","1 • esfregar; rub","1 • espiar; spy","1 • estar","1 • explicar","1 • ficar molhado; be","1 • ficar; stay","1 • floresta; forest","1 • fogo; fire","1 • frente; front","1 • garra; claw","1 • há","1 • incisão; facial","1 • interceder","1 • leste","1 • limite; boundary","1 • louco; crazy","1 • lua","1 • magro; thin","1 • malandro","1 • maldição; curse","1 • menina; girl","1 • nó","1 • obter; obtain","1 • oferecer; offer","1 • osso; bone","1 • parente; relative","1 • país; country","1 • perder; lose","1 • poente","1 • porquê?; why","1 • procurar; look","1 • pêlo de","1 • reconhecer; notice","1 • repetir","1 • respirar; breathe","1 • riacho; stream","1 • roncar; snore","1 • roupa; clothes","1 • saboroso; tasty","1 • semelhante","1 • sepultura","1 • ser igual; be","1 • suar; sweat","1 • subir; ascend","1 • tempo; time","1 • terminar; end","1 • transplantar","1 • veneno de cobra","1 • vento; wind","1, um; 1, one","1/2 sg","1/2.pl","10, dez; 10, ten","100, cem; 100","12, doze","2, dois; 2, two","20, vinte","30, trinta","5, cinco; 5, five","5/6.pl","5/6.sg","6, seis; 6,six","60, sessenta","7, sete; 7, seven","70, setenta","8, oito; 8, eight","9, nove; 9, nine","a","a, na, ya,wa","aah","aalyu","aanapipi","aanapwapu","abandonar","abater na caça","abcesso ; abscess","abençoar; bless","abortar","Abraão; Abraham","abster-se; abstain","abundar (com","abóbora; pumpkin","acabar; finish","acampamento","acarinhar; care for","acocorar-se","acompanhar","aconselhar; advise","acumular","acusar; accuse","Adam; Adam","adiantar; move","adolescente","adulto; adult","adultério; adultery","advogado","afiar; sharpen","afogar-se; drown","afundar; sink","agradecer; thank","agricultor; a","aguardente; strong","agudo","aguilhão; stinger","agulha; needle","ahaalu","ainda","ainda; still; yet","ajoelhar-se; kneel","ajuda; help","akaakha","akavi","akhili","aki-","akuulu","akwiya","ala","albufeira; dam","aldeia, beiro","ale","algodão","alguns; some","ali; over there","alimentar; feed","alisar; smooth out","almoço","alongar; lengthen","alpendre; gazebo","Aluhamisi","alukamasa","aluku","ama muinto; love","amaama","amaathi","amanhã; tomorrow","amargo; bitter","amendoim","amontoar","amuleto para","amuleto; amulet","amuzi","amwaaraka","amwannaka","amêijoa; clam","anankhalihero","ananás; pineapple","aneenli","aneeraru","anel; ring","anemia; anemia","anene","anjeene","anjo do morte","anjo; angel","anoitecer","anoitecer; become","antena; antenna","antepassado","antes de; before","antílope; antelope","anunciar; announce","anzina","anzol; fishhook","anão; dwarf","apaapa","apagar; extinguish","apascentar; herd","apertar; tighten","aplanar; level","apodrecer; spoil","apoiar-se; lean","apontar; point","aprender; learn","apressar-se","aprofundar; deepen","apropriado","apwaapu","aqueles; those (far","aranha; spider","arbusto; bush","arco; hunting bow","argamassa","argumento","arma de fogo","armadilha (fazer","armadilha de peixe","armadilha; trap","arranjar; arrange","arrastar; drag","arroz cosida; cooked","arroz não cozida","asa; wing","assar; roast","assassinar","assobiar; whistle","assobio; hiss","assustar","ata; custard apple","Atamu","atento; alert","atirar","atirar agua; draw","atoropa","atravessar; cross","atrás; behind","atthu","atuhuri","até; until","awe","awo","axinama","aya","ayo","azedo; sour","açoitar; whip","aí; there","bainha; hem","balanço","balde; bucket","baleá; whale","bambu; bamboo","banana; banana","bananeira; banana","banca; Small table","banco; bench, stool","banho (tomar); bathe","banquete; feast","barata; cockroach","barbear","barco grande de","batuque; drum","beber; drink","bens; belongings","beringela","bloco; cement","bocejar; yawn","bode; billy goat","boi, vaca; bull","bolha; bubble","bolso; pocket","borboleta","borbulha; pimple","braço; arm","brilho; sunshine","brinco; earring","brita; gravel","bêbado; drunkard","bênção; blessing","bílis; bile","búfalo; buffalo","cabo; door handle","cabrito; goat","cadeira; chair","cadáver; corpse","café; coffee","cair; fall","caixa; box","cajado; walking","cajueiro; cashew","cal; lime","calau; hornbill","calças; trousers","cama tradicional","cama; bed","camaleão","camarão; caminho; path","cana-doce; sugar","canela da perna; shin","canoa; canoe","cantar (galinha","cantar; sing","capim; grass","capoeira; chicken","cara; face","caracol; snail","caranguejo; crab","careca (calvo); bald","caril; sauce","caroço; fruit","caroço; fruit pip","carregar; load","carvão; charcoal","casar-se; man","casca; eggshell","cascar; peel, shell","castanha de caju","catana; machete","cavalo; horse","caçador; a hunter","caçador; hunter","caçar (na floresta","cebola; onion","cenoura; carrot","cerimonia","cerimónia; ceremony","cerveja tradicional","cesto; basket","chacal; jackal","chamuscar; singe","chapa; zinc roofing","chefe; chief","chega; enough","chegar; arrive","cheia; flood","cheio; full","cheirar bem","cheirar mal","cheirar; smell","chifre; horn","chocar com","chocar; hatch","chorar; cry","chupar; suck","chuva; rain","chá; tea","chão; floor","cicatriz; scar","cidade; city","cintura; waist","circuncidar","civeta; civet cat","clareira; clearing","clã; family clan","cobertura da cabeça","cobra-capelo; cobra","cobra; snake","cobrir uma casa","coco; coconut","coelho; rabbit","cogumelo; mushroom","cola","colher, tirar; pick","colmeia; beehive","com quem?; with","com; with","comer coisa dura","comer; eat","comichão; itch","como?; how","compromisso","concha do mar","concha do mar; shell","concluir","concordar; agree","conduzir; drive","confuso","conhecer; know","conhecido","conservar","consolar","construir; build","conta; bead","contar","contradizer","conversar","copo; cup","coqueiro; coconut","corcunda","corda; rope","corneta; horn","corpo; body","correcto","corrente","correr","corrupto; corrupt","cortar cabelo; cut","cortar relvado; cut","cortar; cut","coser; sew","costela; rib","cova; ditch","coxa; thigh","coxear; limp","coxo; cripple","coçar; scratch","crer; believe","crescer; grow","criança; child","crocodilo; crocodile","crosta; crust","cruel; cruel","cruzamento","cumprimentar","cunhada; sister-","curandeiro","curar; heal, cure","cuspir; spit","dançar; dance","daqui a quatro","daqui a três dias","Dawuta","de","de; of","de; of; from","defender; defend","deficiente","deitar","deitar-se; lie down","deixar cair; drop","deixar; leave","dele, dela; his, her","demónio; demon","dente de","dentro; inside","depenar; pluck","desaparecer","descascar fruta; peel","descendentes","descer; descend","descobrir","desenhar; draw","desistir por","desistir; cease","desmaiar; faint","despedir-se; say","despir-se; undress","desprezar; despise","destruir; destroy","desviar; detour","dever; duty","diarreia","difamar; slander","direita","discurso; speech","discutir","dispersar","disputa; argument","disputar; argue","dividir; divide","divorciado","divorciar","doente; ill","doença; illness","doer; hurt","domingo; Sunday","dono; owner","dormir; sleep","Duminku","duro; hard","e; and","ebanko","educar; bring up","efeexta","efepiri","efogão; stove","efukawu","ehaafi","ehaasa","ehaaya","ehako","ehali","ehamila","ehantisi","ehiili","ehinatti","ehipa","ehirisi","ehirizi","ehisapo","ehoma","ehopa","ehuku","ejanela","ejanka","ejasa","ejesto","ejiile","ejipo","eJumwa","ekaaxa","ekafe","ekahi","ekaju","ekakhela","ekalawa","ekamiza","ekatana","ekatha","ekattakha","ekaziyawu","ekhaama","ekhaju","ekhaka","ekhala","ekhamparawu","ekhankaya","ekhantarawu","ekhanttiyero","ekhapuri","ekhara","ekharari","ekhatera","ekhompe","ekhoropa","ekhotto","ekhuku","ekhuluwe","ekhunti","ekhutte","ekhuulu","ekhuve","ekhwali","ekhweeli","ekintaali","ekisirwa","ekithi","ekittantta","ekofiya","ekohi","ekola","ekole","ekonya","ekopho","ekopikophi","ekori","ekori ya","ekori ya koroso","ekoza","ekumi","ekuwo","ekuzinya","ekwaazuni","ekwaha","ekwakwinyu","ekwartu","elamalelo","elapaha","elapo","elapu","ele(a); he (hon","eleeti","elefante; elephant","elefantíase","elelo","eloja","eluuka","em","em cima; up","em frente de","emanka","ematta","embora","embrulhar","embrulho; bundle","emete","emozaru","empiru","emprestar; borrow","emprestar; Lend","empurrar; push","enanahi","enari","enasiipu","encontrar; meet","encurtar","endireitar","endurecer; harden","enena","enfiar; thread","engasgar; choke","engraçado","enika","enkawa","enlemela","enterrar; bury","entrar; enter","entregar; hand","então; so; well","enupa","enupa ya","enuwi","enviar uma coisa","enyompe","enyonkrosi","enyukula","epaala","epaarti","epaaso","epaawu","epalama","epanka","epantta","epaphaya","eparatha","eparathu","epareya","epeeto","epeju","epereku","Ephalalazi","ephawu","epheera","ephepele","ephepha","epheyo","ephiro","ephitto","ephivi","ephome","ephula","ephwitiphwiti","epilepsia; epilepsy","epiphi","epirinjala","epirinku","epootili","epottha","epoxolo","epukhuli","epula","epula ya","epulooku","epuri","epusulana","epuusu","epuxa","epwaro","epwaruru","epwilimwithi","eranki","erapoyo","eraranja","erazawu","ereru","eretta","erikittili","eriyari","errar; err","erukulu","erunku","eruthu","eryawe","esaakhu","eSaapatu","esamu","esapatu","esapola","escamas; fish","escapar; escape","escaravelho","escavar; dig","escopro; chisel","escorpião","escorregadio","escorregar; to","escova; brush","escrever; write","esculpir; carve","escuridão; darkness","esenye","esfolar; skin an","esiiyo","esikatta","esintiina","eso","esoko","espalhar; spread","esperar","esperar com","espesso","espírito","espíritos","esse(a); that one","estaca; green stick","estar; is","estas; these","esteira; reed mat","estender; hang out","esticar; stretch","estrada; street","estragar; break","estrangeiro","estrangular","estreito","estrela cadente","estrela; star","estéril; barren","estômago","esukuru","esuluuji","esumana","esumenti","esupiyu","etakhwa","etala","etamphi","etara","etaranjilina","etarato","etari","ethaapwa","ethawuni","etheki","ethekwa","ethuuwi","etijolo","etinta","etisora","etrapu","etthaya","etthepo","etthomontto","etthu","ettontowa","ettuli","etumati","eturuku","etuwa","eu","evara ekina","evara emoza","eveela","eviika","evili","evitar; avoid","ewortha","exa","exaltar; rejoice","examiniya","exeeni","exeenile","exiko","exikova","exinelu","exkopulu","exookha","expaata","explodir","extakha","extrata","extrumento","eyaakha","eyano","eyooja","eyooja y'ohiyu","eyunu","eyuuji","eyuunu","Ezequiel; Ezekiel","eziizi","Ezikiya","ezinkhu","Ezirayili","ezorope","falar; talk; speak","falecer; die","falhar; fail","faltar; lack","farinha; flour","fazer brilhar; shine","fazer colheita","faísca; spark","feijão; beans","feiticeiro; witch","feitiçaria","felicitar","ferida; wound","ferir-se; hurt oneself","ferir; wound","fermentar; ferment","feroz; ferocious","ferramenta; tool","ferreiro; blacksmith","ferro; iron","festa; feast","feto morte; dead","ficar; stay","filha","filho","fingir; pretend","fio; thread","flauta; flute","flor; blossom","florescência; corn","flutuar; float","fogueira; cooking","fora; outside","formiga","formiga alada","formiga, pequena","forte; strong","frente de barco","frio; cold","fumado","fundo; bottom","funeral; funeral","gafanhoto grande","gaguejar; stutter","galinha; chicken","galo; rooster","garganta; throat","garrafa; bottle","gatinhar; crawl","gato silvestre; wild","gavina; tern","gazela; gazelle","gema do ovo; egg","generous adj. ooreera","gergelim; sesame","gigante; giant","girafa; giraffe","girassol; sunflower","goiaba; guava","goiabeira; guava","gordo; fat","gordura; fat","gostar; like","gota; drop of water","gotejar; drip","graça-branka-","gritar com zanga","gritar; shout","gruta; cave","grão; germ of a","guardar; keep; save","guelras; gills","guia; guide","haamu","hapa","harpa; harp","haste; stalk of","havara","hawala","hesitar; hesitate","hiena; hyena","hipopótamo","hiyano","hoje; today","honrar; honour","humano; human","hérnia; hernia","hóspede; guest","idiota; idiot","ihu","iiya, iinya","impedir; impede","impigem","implorar; plead","importante","inchar; swell","inchaço; swelling","inclinar-se","inclinar-se; bend","incubar","iniciação do","insectos; insects","instrumento","invejoso; jealous","inyu","Iprahima","ir mais devagar","ir; go","irmã","Irmã mais novo","Irmão da mãe","Irmão pai; Fathers","Isa","isca; bait","Isimayila","Ismael; Ishmael","janela; window","jejuar; fast","Jesus; Jesus","jirasole","joelho; knee","jukhujukhuni","julgar; judge","Jumwathaanu","juntar; put","junto; together","juramento; oath","jurar; swear","justiça; justice","juuku","Kajikasi","kalakenle","kamasi","kapwitthi","karera","karuze","kasatoro","kavi","khaavo","khani","khanlavula","khanttheke","khapaza","kharamu","khareere","kharipu","khaveetthu","khazirere","khiivo","khole","khomala","khuneetthu","khuta","ki-","ki-, mu-","ki-, o-","kinampo","kiniya","kiri, ori, nri, eri","kokootthi","kororopwe","Kuusi","kuzupa","kwaatu","kwaazi","kwakwana","lado; side","ladrar; bark","ladrão; thief","lagarta monitor","lagarto; lizard","lagosta; lobster
